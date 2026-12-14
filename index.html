@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>املای ترکیبی - کلاس اول</title>
+    <style>
+        /* ===== انیمیشن پس‌زمینه ===== */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fallStar {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', 'Tahoma', 'Vazir', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+        .student-name { text-align:center; font-weight:800; color:#4a148c; flex-shrink:0; }
+        .music-btn { border:none; background:#fff; border-radius:30px; padding:6px 10px; font-size:1rem; cursor:pointer; }
+        
+        /* ===== استایل صفحه اول (فشرده و شیک) ===== */
+        .info-page {
+            max-width: 500px; width: 92%; 
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-radius: 30px;
+            padding: 15px; 
+            border: 2px solid rgba(255,255,255,0.8);
+            text-align: center; 
+            margin: 0 auto;
+            z-index: 10;
+            animation: popIn 0.5s ease-out;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+        }
+        .info-page .header-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%);
+            color: white;
+            border-radius: 15px; padding: 5px 10px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(255, 154, 158, 0.4); font-size: 1rem;
+        }
+        .info-page .title-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 25px; padding: 8px;
+            font-size: 1.6rem; font-weight: 900;
+            box-shadow: 0 5px 10px rgba(118, 75, 162, 0.3); letter-spacing: 1px;
+        }
+        .info-page .student-input {
+            background: rgba(255,255,255,0.9); border-radius: 15px; padding: 6px;
+            font-size: 1rem; font-weight: 600;
+            color: #4a148c; border: 2px solid #d1c4e9;
+            width: 100%; text-align: center; outline: none;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        /* کادرهای اطلاعاتی فشرده */
+        .info-box-small {
+            border-radius: 15px; padding: 6px;
+            font-size: 0.85rem; color: white;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .info-box-small:active {
+            transform: scale(0.98);
+        }
+        .designer-small {
+            background: linear-gradient(to right, #89f7fe 0%, #66a6ff 100%);
+        }
+        .help-small {
+            background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+            color: #d35400;
+            border: 2px dashed #fcb69f;
+        }
+
+        .start-btn {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            border: none; border-radius: 40px;
+            padding: 10px 20px; font-weight: bold; font-size: 1.1rem;
+            color: white; box-shadow: 0 6px 12px rgba(0, 242, 254, 0.4);
+            transition: all 0.2s; cursor: pointer;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .start-btn:active { transform: scale(0.95); }
+
+        
+        /* ===== استایل صفحه بازی ===== */
+        .game-page {
+            display: none; 
+            max-width: 700px; 
+            width: 100%; 
+            height: 100dvh; 
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-radius: 0;
+            padding: 10px; 
+            border: none;
+            flex-direction: column; 
+            overflow: hidden; 
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            animation: popIn 0.4s ease-out;
+        }
+        @media (min-width: 768px) {
+            .game-page {
+                border-radius: 35px;
+                border: 4px solid rgba(255,255,255,0.8);
+                height: 95vh;
+            }
+        }
+
+        .game-page.active { display: flex; }
+        .game-content {
+            display: flex; flex-direction: column; height: 100%;
+            gap: 5px; flex: 1; overflow: hidden;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px;
+            flex-shrink: 0;
+            height: 85px; /* افزایش ارتفاع برای جا گرفتن تصویر بزرگ‌تر */
+        }
+        
+        .score-box-main {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: 25px; padding: 8px 15px;
+            font-weight: 800; color: white; 
+            box-shadow: 0 5px 15px rgba(142, 197, 252, 0.4); font-size: 1rem;
+            min-width: 70px; text-align: center;
+        }
+
+        /* تغییرات درخواستی: تصویر بزرگ‌تر با کادر زیبا */
+        .image-circle {
+            width: 85px; height: 85px; /* بزرگ‌تر شد */
+            background: white; 
+            border: 5px solid #ffb74d; /* رنگ زیبای نارنجی/طلایی */
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px rgba(255, 183, 77, 0.4); /* سایه هماهنگ با رنگ کادر */
+            animation: float 3s ease-in-out infinite;
+        }
+        .image-emoji { 
+            font-size: 4rem; /* ایموجی بزرگ‌تر */
+            line-height: 1; 
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); 
+        }
+
+        .status-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 65px;
+        }
+        .status-badge {
+            background: white; border-radius: 15px; padding: 4px;
+            text-align: center; font-weight: bold; font-size: 0.75rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            border: none;
+        }
+        .status-correct { color: #2e7d32; background: #e8f5e9; border-left: 4px solid #4caf50; }
+        .status-wrong { color: #c62828; background: #ffebee; border-left: 4px solid #ef5350; }
+
+        .word-input-area {
+            display: flex; justify-content: center; flex-shrink: 0;
+        }
+        #wordInput {
+            width: 92%; padding: 8px 15px; font-size: 1.2rem;
+            text-align: center; border: none;
+            border-radius: 50px; background: white; outline: none; 
+            color: #37474f; font-weight: 700; letter-spacing: 1px; 
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05), 0 4px 10px rgba(0,0,0,0.05);
+        }
+        #wordInput.correct { 
+            background: linear-gradient(to right, #d4fc79 0%, #96e6a1 100%) !important;
+            color: #1b5e20;
+            box-shadow: 0 0 20px rgba(150, 230, 161, 0.6);
+        }
+        
+        .table-wrapper {
+            flex: 1;
+            background: rgba(255,255,255,0.4);
+            border-radius: 20px; 
+            padding: 5px;
+            border: 3px solid rgba(0, 229, 255, 0.5); 
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3), inset 0 0 15px rgba(0, 229, 255, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+            min-height: 0;
+        }
+        .grid-table {
+            display: flex; flex-direction: column; gap: 3px;
+            width: 100%; height: 100%;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 4px;
+        }
+        .grid-row {
+            display: flex; justify-content: space-between; gap: 3px; flex: 1;
+            min-height: 0;
+        }
+        .grid-cell {
+            background: white; border-radius: 8px; 
+            text-align: center; 
+            font-weight: 900; 
+            box-shadow: 0 3px 0 #e0e0e0, 0 4px 8px rgba(0,0,0,0.05);
+            border: none; transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer;
+            user-select: none; flex: 1; 
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .grid-cell.black { 
+            background: linear-gradient(135deg, #434343 0%, #262626 100%);
+            color: #fff; 
+            box-shadow: 0 3px 0 #1a1a1a, 0 4px 8px rgba(0,0,0,0.2);
+            font-size: 1.15rem; 
+        }
+        .grid-cell.red { 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%);
+            color: #000; 
+            border: 2px solid rgba(0,0,0,0.1); 
+            box-shadow: 0 3px 0 #f8bbd0, 0 4px 8px rgba(0,0,0,0.1);
+            font-size: 1.15rem;
+        }
+        
+        .grid-cell.highlight { 
+            background: linear-gradient(to bottom, #fff9c4, #fff176); 
+            color: #000 !important;
+            transform: scale(1.08) translateY(-2px); 
+            box-shadow: 0 8px 15px rgba(255, 241, 118, 0.5);
+            z-index: 10; 
+        }
+        .grid-cell.wrong-flash { animation: wrongShake 0.4s ease; }
+        
+        @keyframes wrongShake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-4px) rotate(-2deg); background: #ffcdd2; }
+            50% { transform: translateX(4px) rotate(2deg); background: #ffcdd2; }
+            75% { transform: translateX(-4px) rotate(-2deg); background: #ffcdd2; }
+            100% { transform: translateX(0) rotate(0); background: #ffebee; }
+        }
+
+        .bottom-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 5px; flex-shrink: 0;
+            padding-bottom: 5px;
+        }
+        .feedback {
+            font-size: 1rem; font-weight: 800; color: #00695c;
+        }
+        .action-btn {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            border: none; border-radius: 30px;
+            padding: 8px 20px; font-weight: bold; font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3); transition: all 0.2s; cursor: pointer;
+            color: white;
+        }
+        .action-btn:active { transform: scale(0.95); }
+
+        /* استایل ستاره‌های نئونی چند رنگ */
+        .neon-star {
+            position: absolute;
+            top: -20px;
+            width: 15px;
+            height: 15px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: fallStar 1.5s linear forwards;
+            z-index: 5;
+        }
+        
+        /* ===== دکمه ایتا (لایه جداگانه و شناور) ===== */
+        .eitaa-link-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999; /* بالاترین اولویت */
+            width: 90%;
+            max-width: 400px;
+        }
+        .eitaa-btn-final {
+            display: block;
+            background: #fff;
+            color: #e67e22;
+            text-decoration: none;
+            border-radius: 50px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 3px solid #e67e22;
+            box-shadow: 0 5px 20px rgba(230, 126, 34, 0.4);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .eitaa-btn-final:hover {
+            background: #e67e22;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* ===== استایل پنجره راهنما ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background: white;
+            width: 85%;
+            max-width: 350px;
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.3s ease-out;
+            position: relative;
+            border: 3px solid #4facfe;
+        }
+        .modal-title {
+            color: #4facfe;
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+        .modal-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: right;
+        }
+        .modal-close {
+            background: #ff9a9e;
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #f56c72;
+        }
+        .modal-close:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        @media (max-width: 500px) {
+            .game-page { padding: 6px; }
+            .grid-cell { font-size: 0.95rem; }
+            .grid-cell.red, .grid-cell.black { font-size: 1.05rem; }
+            .image-circle { width: 75px; height: 75px; } /* در موبایل کمی کوچک‌تر اما همچنان بزرگ */
+            .image-emoji { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- المان صوتی -->
+<audio id="bgMusic" loop>
+    <source src="https://dl.aleftab.ir/download/Music/kid1_aleftab.ir.mp3" type="audio/mpeg">
+</audio>
+
+<!-- پنجره راهنما -->
+<div class="modal-overlay" id="helpModal">
+    <div class="modal-content">
+        <div class="modal-title">❓ راهنمای بازی</div>
+        <div class="modal-text">
+            1️⃣ به تصویر بالا نگاه کن.<br>
+            2️⃣ حروف و ترکیب‌های مناسب را از جدول پیدا کن.<br>
+            3️⃣ روی آن‌ها کلیک کن تا کلمه ساخته شود.<br>
+            4️⃣ اگر درست باشد، ستاره می‌گیری! ⭐
+        </div>
+        <button class="modal-close" onclick="document.getElementById('helpModal').style.display='none'">متوجه شدم 👍</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="endModal">
+    <div class="modal-content">
+        <div class="modal-title">🏆 آفرین!</div>
+        <div class="modal-text" id="endText" style="text-align:center"></div>
+        <button class="modal-close" id="restartBtn">🔁 دوباره</button>
+    </div>
+</div>
+
+<div class="info-page" id="infoPage">
+    <div class="header-box">به نام خدا</div>
+    <div class="title-box">🇮🇷 املای ترکیبی</div>
+    <input type="text" class="student-input" id="studentNameInput" placeholder="نام دانش‌آموز...">
+    
+    <!-- کادر طراح -->
+    <div class="info-box-small designer-small">✍️ شیما محمدی - دبستان دانش</div>
+    
+    <!-- کادر راهنما (جایگزین دبستان عمار) -->
+    <div class="info-box-small help-small" onclick="document.getElementById('helpModal').style.display='flex'">
+        ❓ راهنمای بازی (کلیک کنید)
+    </div>
+    
+    <button class="start-btn" id="startGameBtn">▶ شروع بازی</button>
+</div>
+
+<div class="game-page" id="gamePage">
+    <div class="game-content">
+        
+        <div class="top-header">
+            <div class="score-box-main" id="scoreDisplay">⭐ 0</div>
+            <div class="image-circle">
+                <span class="image-emoji" id="currentEmoji">☁️</span>
+            </div>
+            <div class="status-group">
+                <div class="status-badge status-correct" id="correctDisplay">✅ 0</div>
+                <div class="status-badge status-wrong" id="wrongDisplay">❌ 0</div>
+            </div>
+        </div>
+
+        <div class="student-name" id="studentNameDisplay"></div>
+
+        <div class="word-input-area">
+            <input type="text" id="wordInput" placeholder="کلمه را بساز..." autocomplete="off" readonly>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="grid-table" id="gridTable"></div>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="feedback" id="feedbackMsg">✨ یک ترکیب را انتخاب کن</div>
+            <button class="music-btn" id="musicBtn" aria-label="قطع و وصل موسیقی">🔊</button>
+            <button class="action-btn" id="nextBtn">▶ بعدی</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    (function() {
+        const wordData = [
+            { emoji: '☁️', letters: ['اَ', 'بـ', 'ر'], word: 'اَبر' },
+            { emoji: '🧺', letters: ['سَـ', 'بَـ', 'د'], word: 'سَبَد' },
+            { emoji: '🖐', letters: ['دَ', 'سـ', 'ت'], word: 'دَست' },
+            { emoji: '🌬', letters: ['با', 'د'], word: 'باد' },
+            { emoji: '🧕🏻', letters: ['ما', 'دَ', 'ر'], word: 'مادَر' },
+            { emoji: '🇮🇷', letters: ['ایـ', 'را', 'ن'], word: 'ایران' },
+            { emoji: '🐎', letters: ['اَ', 'سـ', 'ب'], word: 'اَسب' },
+            { emoji: '🌊', letters: ['آ', 'ب'], word: 'آب' },
+            { emoji: '🐍', letters: ['ما', 'ر'], word: 'مار' },
+            { emoji: '🍞', letters: ['نا', 'ن'], word: 'نان' },
+            { emoji: '🍎', letters: ['سیـ', 'ب'], word: 'سیب' },
+            { emoji: '🌧', letters: ['با', 'را', 'ن'], word: 'باران' },
+            { emoji: '🍓', letters: ['تو', 'ت'], word: 'توت' },
+            { emoji: '🍦', letters: ['بَـ', 'سـ', 'تَـ', 'نی'], word: 'بَستَنی' },
+            { emoji: '🦷', letters: ['دَ', 'نـ', 'دا', 'ن'], word: 'دَندان' },
+            { emoji: '🟦', letters: ['آ', 'بی'], word: 'آبی' },
+            { emoji: '🚪', letters: ['دَ', 'ر'], word: 'دَر' },
+            { emoji: '🥜', letters: ['با', 'دا', 'م'], word: 'بادام' },
+            { emoji: '🧄', letters: ['سیـ', 'ر'], word: 'سیر' },
+            { emoji: '👬', letters: ['بَـ', 'را', 'دَ', 'ر'], word: 'بَرادَر' }
+        ];
+
+        const gridRows = [
+            { color: 'black', cells: ['آ', 'ا', 'اَ', 'َ', 'او', 'و', 'ایـ', 'یـ', 'ی'] },
+            { color: 'red', cells: ['بـ', 'ب', 'با', 'بَـ', 'بو', 'بیـ', 'بی'] },
+            { color: 'red', cells: ['د', 'دا', 'دَ', 'دو', 'دیـ', 'دی'] },
+            { color: 'red', cells: ['مـ', 'م', 'ما', 'مَـ', 'مو', 'میـ', 'می'] },
+            { color: 'red', cells: ['سـ', 'س', 'سا', 'سَـ', 'سو', 'سیـ', 'سی'] },
+            { color: 'red', cells: ['تـ', 'ت', 'تا', 'تَـ', 'تو', 'تیـ', 'تی'] },
+            { color: 'red', cells: ['ر', 'را', 'رَ', 'رو', 'ریـ', 'ری'] },
+            { color: 'red', cells: ['نـ', 'ن', 'نا', 'نَـ', 'نو', 'نیـ', 'نی'] }
+        ];
+
+        let currentIndex = 0;
+        let currentWordObj = wordData[0];
+        let selectedCells = [];
+        let selectedTexts = [];
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let isAnswered = false;
+        let expectedLetters = [];
+        let isWaitingForNext = false;
+
+        const gridTable = document.getElementById('gridTable');
+        const emojiSpan = document.getElementById('currentEmoji');
+        const wordInput = document.getElementById('wordInput');
+        const feedbackMsg = document.getElementById('feedbackMsg');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const correctDisplay = document.getElementById('correctDisplay');
+        const wrongDisplay = document.getElementById('wrongDisplay');
+        const nextBtn = document.getElementById('nextBtn');
+        const startBtn = document.getElementById('startGameBtn');
+        const infoPage = document.getElementById('infoPage');
+        const gamePage = document.getElementById('gamePage');
+        const bgMusic = document.getElementById('bgMusic');
+        const eitaaContainer = document.querySelector('.eitaa-link-container');
+
+        function playClickSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 800; osc.type = 'sine'; gain.gain.value = 0.1;
+                osc.start();
+                gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.1);
+                setTimeout(() => ctx.close(), 100);
+            } catch(e) {}
+        }
+
+        function playSuccessSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                const osc1 = ctx.createOscillator(); const gain1 = ctx.createGain();
+                osc1.connect(gain1); gain1.connect(ctx.destination);
+                osc1.frequency.value = 523.25; gain1.gain.value = 0.1;
+                osc1.start(now); gain1.gain.exponentialRampToValueAtTime(0.00001, now + 0.3);
+                const osc2 = ctx.createOscillator(); const gain2 = ctx.createGain();
+                osc2.connect(gain2); gain2.connect(ctx.destination);
+                osc2.frequency.value = 659.25; gain2.gain.value = 0.1;
+                osc2.start(now + 0.1); gain2.gain.exponentialRampToValueAtTime(0.00001, now + 0.4);
+                const osc3 = ctx.createOscillator(); const gain3 = ctx.createGain();
+                osc3.connect(gain3); gain3.connect(ctx.destination);
+                osc3.frequency.value = 783.99; gain3.gain.value = 0.1;
+                osc3.start(now + 0.2); gain3.gain.exponentialRampToValueAtTime(0.00001, now + 0.6);
+                setTimeout(() => ctx.close(), 700);
+            } catch(e) {}
+        }
+
+        function playWarningSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 150; osc.type = 'sawtooth'; gain.gain.value = 0.1;
+                osc.start();
+                setTimeout(() => { osc.stop(); ctx.close(); }, 150);
+            } catch(e) {}
+        }
+
+        function triggerNeonStars() {
+            const colors = ['#FFD700', '#FFEA00', '#FF4081', '#00E676'];
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'neon-star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                star.style.background = randomColor;
+                star.style.boxShadow = `0 0 10px ${randomColor}, 0 0 20px ${randomColor}`;
+                gamePage.appendChild(star);
+                setTimeout(() => star.remove(), 2000);
+            }
+        }
+
+        function buildGrid() {
+            gridTable.innerHTML = '';
+            gridRows.forEach(rowData => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'grid-row';
+                rowData.cells.forEach(cellText => {
+                    const cell = document.createElement('div');
+                    cell.className = `grid-cell ${rowData.color}`;
+                    cell.textContent = cellText;
+                    cell.dataset.value = cellText;
+                    cell.addEventListener('click', function() { handleCellClick(this); });
+                    rowDiv.appendChild(cell);
+                });
+                gridTable.appendChild(rowDiv);
+            });
+        }
+
+        function handleCellClick(cellElement) {
+            if (isAnswered || isWaitingForNext) return;
+            const val = cellElement.dataset.value;
+            const nextIndex = selectedTexts.length;
+            if (nextIndex >= expectedLetters.length) return;
+            const expectedNext = expectedLetters[nextIndex];
+
+            if (val === expectedNext) {
+                playClickSound();
+                cellElement.classList.add('highlight');
+                selectedCells.push(cellElement);
+                selectedTexts.push(val);
+                wordInput.value = selectedTexts.join('');
+                if (selectedTexts.length === expectedLetters.length) {
+                    finishWordSuccessfully();
+                }
+            } else {
+                playWarningSound();
+                cellElement.classList.add('wrong-flash');
+                setTimeout(() => cellElement.classList.remove('wrong-flash'), 400);
+                wrongCount++;
+                updateScoreUI();
+                feedbackMsg.innerText = '❌ اشتباه!';
+            }
+        }
+
+        function finishWordSuccessfully() {
+            isAnswered = true;
+            isWaitingForNext = true;
+            wordInput.classList.add('correct');
+            feedbackMsg.innerText = '✅ عالی!';
+            playSuccessSound();
+            triggerNeonStars();
+            score += 10;
+            correctCount++;
+            updateScoreUI();
+            setTimeout(() => {
+                wordInput.classList.remove('correct');
+                nextWord();
+                isWaitingForNext = false;
+            }, 1500);
+        }
+
+        function loadWord(index) {
+            const word = wordData[index];
+            if (!word) return;
+            currentWordObj = word;
+            expectedLetters = word.letters;
+            emojiSpan.textContent = word.emoji;
+            clearHighlights();
+            wordInput.value = '';
+            wordInput.classList.remove('correct');
+            feedbackMsg.innerText = '🔍 ترکیب‌ها را انتخاب کن';
+            isAnswered = false;
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.grid-cell.highlight').forEach(el => el.classList.remove('highlight'));
+            selectedCells = [];
+            selectedTexts = [];
+        }
+
+        function updateScoreUI() {
+            scoreDisplay.textContent = `⭐ ${score}`;
+            correctDisplay.textContent = `✅ ${correctCount}`;
+            wrongDisplay.textContent = `❌ ${wrongCount}`;
+        }
+
+        function shuffleWords() {
+            for (let i = wordData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [wordData[i], wordData[j]] = [wordData[j], wordData[i]];
+            }
+        }
+
+        function showEnd() {
+            const name = document.getElementById('studentNameInput').value.trim();
+            document.getElementById('endText').textContent =
+                `${name ? name + ' جان، ' : ''}بازی تمام شد. ⭐ ${score} | ✅ ${correctCount} | ❌ ${wrongCount}`;
+            document.getElementById('endModal').style.display = 'flex';
+        }
+
+        function nextWord() {
+            if (currentIndex === wordData.length - 1) { showEnd(); return; }
+            currentIndex++;
+            loadWord(currentIndex);
+            updateScoreUI();
+        }
+
+        function startGame() {
+            bgMusic.volume = 0.3;
+            bgMusic.play().catch(e => console.log("Music play failed:", e));
+            if(eitaaContainer) eitaaContainer.style.display = 'none';
+            infoPage.style.display = 'none';
+            gamePage.classList.add('active');
+            currentIndex = 0; score = 0; correctCount = 0; wrongCount = 0;
+            isWaitingForNext = false;
+            const name = document.getElementById('studentNameInput').value.trim();
+            document.getElementById('studentNameDisplay').textContent = name ? `👦 ${name}` : '';
+            shuffleWords();
+            loadWord(0);
+            updateScoreUI();
+        }
+
+        function init() {
+            buildGrid();
+            loadWord(0);
+            updateScoreUI();
+            startBtn.addEventListener('click', startGame);
+            const musicBtn = document.getElementById('musicBtn');
+            musicBtn.addEventListener('click', function() {
+                bgMusic.muted = !bgMusic.muted;
+                musicBtn.textContent = bgMusic.muted ? '🔇' : '🔊';
+            });
+            document.getElementById('restartBtn').addEventListener('click', function() {
+                document.getElementById('endModal').style.display = 'none';
+                startGame();
+            });
+            nextBtn.addEventListener('click', function() { if (!isWaitingForNext) nextWord(); });
+            wordInput.addEventListener('keypress', function(e) { e.preventDefault(); });
+        }
+        
+        init();
+    })();
+</script>
+</body>
+</html>
